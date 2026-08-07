@@ -33,3 +33,82 @@ The project demonstrates a complete end-to-end machine learning workflow—from 
 - Real-time prediction APIs
 - Model evaluation metrics
 - Production-ready architecture
+
+
+---
+
+# Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Frontend | Next.js 15, React, TypeScript, Tailwind CSS, shadcn/ui, Recharts |
+| Backend | FastAPI, Pydantic, Uvicorn |
+| Machine Learning | Scikit-learn, SHAP, K-Means |
+| Database | PostgreSQL |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Recharts |
+| API | REST APIs, Axios, TanStack Query |
+| Deployment | Docker (Phase 10) |
+| MLOps | MLflow, DVC, Prometheus, Grafana (Upcoming) |
+
+---
+# System Architecture
+
+```text
+                    ┌──────────────────────────────┐
+                    │      Next.js Frontend        │
+                    │ React • TypeScript • UI      │
+                    └──────────────┬───────────────┘
+                                   │
+                              Axios REST API
+                                   │
+                    ┌──────────────▼───────────────┐
+                    │      FastAPI Backend         │
+                    │ Prediction & Business Logic  │
+                    └──────────────┬───────────────┘
+                                   │
+      ┌────────────────────────────┼─────────────────────────────┐
+      │                            │                             │
+      ▼                            ▼                             ▼
+ Churn Model                 SHAP Explainability          Customer Segmentation
+(Random Forest)              Feature Importance             K-Means + PCA
+      │                            │                             │
+      └────────────────────────────┼─────────────────────────────┘
+                                   │
+                           Business Recommendations
+```
+
+---
+# Features
+
+### Machine Learning
+
+- Customer churn prediction
+- Automated preprocessing pipeline
+- Multiple model training and evaluation
+- Random Forest champion model
+- Probability-based predictions
+
+### Explainable AI
+
+- SHAP feature importance
+- Local prediction explanations
+- Global feature importance
+- Business-friendly explanations
+
+### Customer Analytics
+
+- Customer segmentation
+- K-Means clustering
+- PCA visualization
+- Business insights dashboard
+
+### Enterprise SaaS
+
+- FastAPI REST backend
+- Next.js frontend
+- Responsive dashboard
+- Interactive charts
+- REST API integration
+- Health monitoring
+
