@@ -1,0 +1,71 @@
+project:
+  name: telco-churn-test
+  random_state: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  metrics_csv: reports/metrics.csv
+  summary_md: reports/summary.md
+  raw_filename: telco_customer_churn.csv
+  config_dir: configs
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify_column: Churn
+
+assistant:
+  enabled: false
+  provider: null
+  model: null
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+data_source:
+  fallback_order:
+    - public_csv
+    - kaggle
+  public_csv:
+    url: https://example.com/telco.csv
+    timeout_seconds: 30
+  kaggle:
+    enabled: true
+    dataset: blastchar/telco-customer-churn
+    file_name: WA_Fn-UseC_-Telco-Customer-Churn.csv
+
+validation:
+  max_null_fraction: 0.05
+  fail_on_duplicate_ids: true
+  fail_on_invalid_target: true
+
+training:
+  cv_folds: 5
+  n_iter: 10
+  random_state: 42
+  scoring_metric: roc_auc
+  enabled_models:
+    - LogisticRegression
+  search_spaces:
+    LogisticRegression:
+      C: [0.1, 1.0, 10.0]
+
+evaluation:
+  business_metrics:
+    arpu: 65.0
+    offer_cost: 15.0
+    offer_success_rate: 0.25
+  shap_sample_size: 100
+  shap_local_samples: 5
+
+segmentation:
+  k_min: 2
+  k_max: 4
+  random_state: 42
+  pca_components: 2

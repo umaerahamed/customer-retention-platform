@@ -1,0 +1,99 @@
+# Global application configuration.
+
+project:
+  name: telco-churn-ml
+  random_state: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  metrics_csv: reports/metrics.csv
+  summary_md: reports/summary.md
+  raw_filename: telco_customer_churn.csv
+  config_dir: configs
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify_column: Churn
+
+# Reserved for a future LLM-powered Executive AI Assistant (Mod 6).
+# Do not enable until an ExecutiveAssistantPort implementation exists.
+assistant:
+  enabled: false
+  provider: null
+  model: null
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+# Data acquisition strategy (Phase 2).
+# Primary: documented IBM public CSV on GitHub.
+# Fallback: Kaggle API when credentials and the kaggle package are available.
+data_source:
+  fallback_order:
+    - public_csv
+    - kaggle
+  public_csv:
+    # Documented public mirror of the IBM Telco Customer Churn dataset:
+    # https://github.com/IBM/telco-customer-churn-on-icp4d
+    url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+    timeout_seconds: 60
+  kaggle:
+    enabled: true
+    dataset: blastchar/telco-customer-churn
+    file_name: WA_Fn-UseC_-Telco-Customer-Churn.csv
+
+# Data validation thresholds (Phase 3).
+validation:
+  max_null_fraction: 0.05
+  fail_on_duplicate_ids: true
+  fail_on_invalid_target: true
+
+# Model training and selection (Phase 5)
+training:
+  cv_folds: 5
+  n_iter: 10
+  random_state: 42
+  scoring_metric: roc_auc
+  enabled_models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+  search_spaces:
+    logistic_regression:
+      C: [0.01, 0.1, 1.0, 10.0]
+      max_iter: [100, 500, 1000]
+    random_forest:
+      n_estimators: [50, 100, 200]
+      max_depth: [null, 5, 10, 20]
+      min_samples_split: [2, 5, 10]
+    xgboost:
+      n_estimators: [50, 100, 200]
+      max_depth: [3, 5, 7]
+      learning_rate: [0.01, 0.1, 0.2]
+    gradient_boosting:
+      n_estimators: [50, 100, 200]
+      max_depth: [3, 5, 7]
+      learning_rate: [0.01, 0.1, 0.2]
+
+# Model evaluation and explainability (Phase 6)
+evaluation:
+  business_metrics:
+    arpu: 50.0
+    offer_cost: 10.0
+    offer_success_rate: 0.30
+  shap_sample_size: 1000
+  shap_local_samples: 5
+
+# Customer Segmentation (Phase 7)
+segmentation:
+  k_min: 2
+  k_max: 8
+  random_state: 42
+  pca_components: 2

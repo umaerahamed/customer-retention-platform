@@ -1,0 +1,73 @@
+stages:
+  ingest:
+    cmd: python scripts/download_data.py
+    deps:
+      - scripts/download_data.py
+      - src/telco_churn/data/ingest.py
+      - configs/config.yaml
+    outs:
+      - data/raw/telco_customer_churn.csv
+
+  preprocess:
+    cmd: python scripts/run_preprocessing.py
+    deps:
+      - scripts/run_preprocessing.py
+      - src/telco_churn/data/preprocess.py
+      - data/raw/telco_customer_churn.csv
+    outs:
+      - data/processed/X_train.parquet
+      - data/processed/X_test.parquet
+      - data/processed/y_train.parquet
+      - data/processed/y_test.parquet
+      - models/preprocessor.joblib
+
+  train:
+    cmd: python scripts/run_training.py
+    deps:
+      - scripts/run_training.py
+      - src/telco_churn/training/trainer.py
+      - data/processed/X_train.parquet
+      - data/processed/y_train.parquet
+      - models/preprocessor.joblib
+    outs:
+      - models/churn_pipeline.joblib
+      - reports/model_comparison.csv
+      - reports/best_hyperparameters.json
+      - reports/feature_importance.csv
+
+  evaluate:
+    cmd: python scripts/run_evaluation.py
+    deps:
+      - scripts/run_evaluation.py
+      - src/telco_churn/evaluation/evaluator.py
+      - data/processed/X_test.parquet
+      - data/processed/y_test.parquet
+      - models/churn_pipeline.joblib
+    outs:
+      - reports/evaluation_summary.json
+      - reports/confusion_matrix.json
+      - reports/model_report.md
+      - reports/performance_metrics.json
+
+  segment:
+    cmd: python scripts/run_segmentation.py
+    deps:
+      - scripts/run_segmentation.py
+      - src/telco_churn/segmentation/analyzer.py
+      - data/processed/X_train.parquet
+    outs:
+      - models/customer_segmentation.joblib
+      - reports/segment_summary.md
+      - reports/segment_statistics.json
+      - reports/pca_projection.csv
+
+  drift_detection:
+    cmd: python scripts/run_drift_detection.py
+    deps:
+      - scripts/run_drift_detection.py
+      - data/processed/X_train.parquet
+      - data/processed/X_test.parquet
+    outs:
+      - reports/drift/drift_report.html
+      - reports/drift/drift_summary.json
+      - reports/drift/feature_drift.csv

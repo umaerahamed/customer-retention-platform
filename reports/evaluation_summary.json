@@ -1,0 +1,19 @@
+{
+  "ROC-AUC": 0.8451574569221628,
+  "Accuracy": 0.7835344215755855,
+  "Precision": 0.5726315789473684,
+  "Recall": 0.7272727272727273,
+  "F1": 0.64075382803298,
+  "Optimal threshold": 0.3462836128402705,
+  "Calibration score": 0.1354759371907119,
+  "ROI": {
+    "targeted_customers": 475,
+    "true_churners_targeted": 272,
+    "cost_of_intervention": 4750.0,
+    "revenue_saved": 4079.9999999999995,
+    "net_savings": -670.0000000000005,
+    "roi_percentage": -14.105263157894745
+  },
+  "Timestamp": "2026-07-28T20:07:31.330993+00:00",
+  "Model version": "unknown"
+}

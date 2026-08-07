@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telco-churn"
+version = "0.1.0"
+description = "Enterprise-quality telco customer churn prediction system"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Telco Churn ML Portfolio" }]
+dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "scikit-learn==1.6.1",
+    "xgboost==3.0.2",
+    "joblib==1.5.1",
+    "shap==0.47.2",
+    "plotly==6.1.2",
+    "streamlit==1.45.1",
+    "PyYAML==6.0.2",
+    "requests==2.32.4",
+    "kaggle==1.7.4.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "ruff==0.11.12",
+    "jupyter==1.1.1",
+    "nbconvert==7.16.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,25 @@
+{
+  "title": "Telco Churn ML Metrics",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "API Request Rate",
+      "targets": [
+        {
+          "expr": "rate(api_requests_total[1m])",
+          "legendFormat": "{{endpoint}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Prediction Probability Distribution",
+      "targets": [
+        {
+          "expr": "rate(model_prediction_probability_bucket[5m])",
+          "legendFormat": "{{le}}"
+        }
+      ]
+    }
+  ]
+}

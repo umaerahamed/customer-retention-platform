@@ -1,0 +1,46 @@
+# Core data stack
+numpy==2.2.6
+pandas==2.2.3
+
+# Classic ML
+scikit-learn==1.6.1
+xgboost==3.0.2
+joblib==1.5.1
+
+# Explainability
+shap==0.47.2
+
+# Visualization and dashboard
+plotly==6.1.2
+streamlit==1.45.1
+
+# Configuration
+PyYAML==6.0.2
+
+# Testing and quality
+pytest==8.3.5
+ruff==0.11.12
+
+# Notebook execution (EDA phase)
+jupyter==1.1.1
+nbconvert==7.16.6
+
+# HTTP download utility used by data ingestion
+requests==2.32.4
+
+# Optional Kaggle API fallback (import-guarded; only used when credentials exist)
+kaggle==1.7.4.5
+
+# Phase 9: API and Production
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+python-dotenv==1.0.1
+httpx==0.28.1
+pydantic==2.10.6
+pydantic-settings==2.7.1
+
+# Phase 10: MLOps
+mlflow==2.20.1
+dvc==3.59.0
+evidently==0.4.37
+prometheus-client==0.21.1

@@ -1,0 +1,26 @@
+[
+  {
+    "cluster_id": 0,
+    "segment_name": "Standard Base (Cluster 0)",
+    "size": 1526,
+    "percentage_of_customers": 21.666903308249324,
+    "churn_rate": 0.07404980340760157,
+    "silhouette_score": 0.23204578639655524
+  },
+  {
+    "cluster_id": 1,
+    "segment_name": "High-Risk Flight (Cluster 1)",
+    "size": 3111,
+    "percentage_of_customers": 44.17151781911117,
+    "churn_rate": 0.4461587913854066,
+    "silhouette_score": 0.23204578639655524
+  },
+  {
+    "cluster_id": 2,
+    "segment_name": "Standard Base (Cluster 2)",
+    "size": 2406,
+    "percentage_of_customers": 34.161578872639495,
+    "churn_rate": 0.15295095594347466,
+    "silhouette_score": 0.23204578639655524
+  }
+]
