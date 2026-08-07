@@ -37,35 +37,43 @@ Unlike traditional ML notebooks, this project follows an enterprise architecture
 
 ---
 
-# 🏗 System Architecture
+# 🏗️ System Architecture
 
-```mermaid
-graph LR
-
-A[Customer Data]
--->B[FastAPI Backend]
-
-B-->C[Machine Learning Pipeline]
-
-C-->D[Customer Churn Prediction]
-
-C-->E[SHAP Explainability]
-
-C-->F[K-Means Segmentation]
-
-B-->G[REST APIs]
-
-G-->H[Next.js Frontend]
-
-H-->I[Executive Dashboard]
-
-H-->J[Prediction Page]
-
-H-->K[Explainability]
-
-H-->L[Monitoring]
-
-H-->M[Reports]
+```
+                        +-----------------------+
+                        |   Customer Data       |
+                        +-----------+-----------+
+                                    |
+                                    v
+                        +-----------------------+
+                        |   FastAPI Backend     |
+                        |  REST API Endpoints   |
+                        +-----------+-----------+
+                                    |
+               +--------------------+--------------------+
+               |                    |                    |
+               v                    v                    v
+     +----------------+    +----------------+    +----------------+
+     | Churn Model    |    | SHAP           |    | K-Means        |
+     | Scikit-learn   |    | Explainability |    | Segmentation   |
+     +----------------+    +----------------+    +----------------+
+               \                    |                    /
+                \                   |                   /
+                 +------------------+------------------+
+                                    |
+                                    v
+                        +-----------------------+
+                        |   Next.js Frontend    |
+                        |   React + TypeScript  |
+                        +-----------+-----------+
+                                    |
+        +-------------+-------------+-------------+-------------+
+        |             |             |             |             |
+        v             v             v             v             v
+ +-------------+ +-------------+ +-------------+ +-------------+ +-------------+
+ | Dashboard   | | Prediction  | | SHAP View   | | Segments    | | Monitoring |
+ +-------------+ +-------------+ +-------------+ +-------------+ +-------------+
+```
 ```
 
 ---
