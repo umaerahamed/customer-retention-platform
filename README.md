@@ -2,18 +2,19 @@
 
 Enterprise-quality classic ML system for subscriber churn / retention prediction on the IBM Telco Customer Churn dataset.
 
-## Purpose
+## Project Overview
 
-This repository demonstrates a production-style machine learning workflow suitable for a Data Scientist portfolio:
+This project is a production-style AI-powered customer retention platform designed to predict customer churn and help businesses retain valuable customers.
 
-- Data ingestion and validation
-- Preprocessing and feature engineering
-- Exploratory data analysis
-- Customer segmentation (K-Means)
-- Multi-model churn prediction (Logistic Regression, Random Forest, XGBoost with RandomizedSearchCV)
-- Evaluation and SHAP explainability
-- Multi-page Streamlit SaaS dashboard
-- Docker deployment and GitHub Actions CI
+The platform combines machine learning with a modern SaaS dashboard to provide:
+
+- Real-time churn prediction
+- SHAP explainability
+- Customer segmentation using K-Means
+- Business insights and analytics
+- Model evaluation dashboards
+- Monitoring endpoints
+- Production-ready REST APIs
 
 ## Requirements
 
