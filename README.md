@@ -1,171 +1,296 @@
-# Telco Customer Churn Prediction
+# 🚀 AI-Powered Customer Retention Platform
 
-Enterprise-quality classic ML system for subscriber churn / retention prediction on the IBM Telco Customer Churn dataset.
+Enterprise SaaS platform for predicting customer churn using Machine Learning, FastAPI, and Next.js with real-time explainability, customer segmentation, and business analytics.
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?logo=fastapi)
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-This project is a production-style AI-powered customer retention platform designed to predict customer churn and help businesses retain valuable customers.
+---
 
-The platform combines machine learning with a modern SaaS dashboard to provide:
+# 📌 Project Overview
 
-- Real-time churn prediction
-- SHAP explainability
-- Customer segmentation using K-Means
-- Business insights and analytics
-- Model evaluation dashboards
-- Monitoring endpoints
-- Production-ready REST APIs
+Customer churn is one of the biggest challenges faced by subscription-based businesses. Losing existing customers directly impacts revenue and long-term growth.
 
-## Requirements
+This project is a production-style AI-powered customer retention platform that predicts customer churn using Machine Learning while providing explainable predictions, customer segmentation, and actionable business insights through a modern SaaS dashboard.
 
-- Python 3.12+
+Unlike traditional ML notebooks, this project follows an enterprise architecture with a decoupled FastAPI backend and a modern React-based frontend.
 
-## Quick setup (Phase 1)
+---
 
-```bash
-cd telco-churn-ml
-python -m venv .venv
+# ✨ Features
 
-# Windows
-.venv\Scripts\activate
+- 🤖 Real-time Customer Churn Prediction
+- 📊 Interactive SaaS Dashboard
+- 🧠 SHAP Explainability
+- 👥 Customer Segmentation using K-Means
+- 📈 Model Evaluation Dashboard
+- 📉 ROC Curve & Precision-Recall Analysis
+- 📋 Business Insights & Reports
+- ⚡ FastAPI REST APIs
+- 🎨 Next.js + React Frontend
+- 🐳 Docker Support
+- 📡 Monitoring Endpoints
+- 🔄 CI/CD Ready
 
-# macOS / Linux
-# source .venv/bin/activate
+---
 
-pip install -r requirements.txt
-pip install -e .
-```
+# 🏗 System Architecture
 
-Verify the package:
+```mermaid
+graph LR
 
-```bash
-python -c "from telco_churn.logging_config import setup_logging; setup_logging()"
-pytest
-```
+A[Customer Data]
+-->B[FastAPI Backend]
 
-## Project layout
+B-->C[Machine Learning Pipeline]
 
-| Path | Role |
-|------|------|
-| `src/telco_churn/` | Installable application package |
-| `src/telco_churn/interfaces/` | Ports for DI and future Executive AI Assistant |
-| `configs/` | YAML configuration (`assistant.enabled: false` until wired) |
-| `data/` | Raw / interim / processed datasets |
-| `models/` | Joblib artifacts and champion pointer |
-| `reports/` | `figures/`, `metrics.csv`, `summary.md` |
-| `app/` | Streamlit SaaS (later phase) |
-| `scripts/` | CLI entrypoints (later phases) |
-| `tests/` | Pytest suite |
+C-->D[Customer Churn Prediction]
 
-## Data download (Phase 2)
+C-->E[SHAP Explainability]
 
-Primary source (documented public CSV):
+C-->F[K-Means Segmentation]
 
-`https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`
+B-->G[REST APIs]
 
-Optional fallback: Kaggle API (`blastchar/telco-customer-churn`) when `KAGGLE_USERNAME` / `KAGGLE_KEY` or `~/.kaggle/kaggle.json` are present.
+G-->H[Next.js Frontend]
 
-## 4. Evaluate the Model (Phase 6)
-```bash
-python scripts/run_evaluation.py
-```
+H-->I[Executive Dashboard]
 
-## 5. Segment Customers (Phase 7)
-```bash
-python scripts/run_segmentation.py
+H-->J[Prediction Page]
+
+H-->K[Explainability]
+
+H-->L[Monitoring]
+
+H-->M[Reports]
 ```
 
 ---
 
-# 🚀 Production Deployment (Phase 8 & 9)
+# 🛠 Tech Stack
 
-The project includes a full-stack containerized production deployment utilizing **FastAPI** (Backend REST API) and a modern **Next.js 15 React Frontend** (Enterprise SaaS Dashboard).
+| Category | Technologies |
+|-----------|--------------|
+| Programming Language | Python, TypeScript |
+| Backend | FastAPI |
+| Frontend | Next.js 15, React, Tailwind CSS |
+| Machine Learning | Scikit-learn, SHAP, XGBoost, Random Forest, Logistic Regression |
+| Customer Segmentation | K-Means, PCA |
+| Data Visualization | Recharts |
+| Database | PostgreSQL |
+| API Communication | Axios, TanStack Query |
+| Deployment | Docker |
+| Monitoring | Prometheus, Grafana |
+| Version Control | Git & GitHub |
 
-## Architecture
-The system follows a microservice MLOps architecture leveraging React, FastAPI, MLflow, and Grafana:
+---
 
-1. **Next.js React Frontend** → Enterprise SaaS Dashboard UI built with TailwindCSS, shadcn/ui, TanStack Query, and Recharts.
-2. **FastAPI (REST API)** → Serves real-time predictions via Joblib pipelines (Integration in Phase 9).
-3. **MLflow** → Centralizes Experiment Tracking and Model Registry.
-4. **Prometheus & Grafana** → Captures and visualizes inference telemetry and performance metrics.
-5. **Evidently AI & DVC** → Handles dataset drift detection and Data Version Control.
+# 🧠 Machine Learning Pipeline
 
-## Environment Setup
-Configuration is strictly managed through `.env` files. Ensure you have the required variables (see `.env.example`).
+The project follows a complete end-to-end Machine Learning workflow:
 
-```bash
-cp .env.example .env.production
+- Data Ingestion
+- Data Validation
+- Exploratory Data Analysis (EDA)
+- Feature Engineering
+- Data Preprocessing
+- Multi-Model Training
+- Hyperparameter Optimization
+- Model Evaluation
+- SHAP Explainability
+- Customer Segmentation
+- FastAPI Model Serving
+- Interactive SaaS Dashboard
+
+---
+
+# 🌐 REST API Endpoints
+
+## General
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/v1/ | API Home |
+| GET | /api/v1/health | Health Check |
+| GET | /api/v1/model_info | Model Information |
+| GET | /api/v1/metrics | Monitoring Metrics |
+
+## Model
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | /api/v1/predict | Predict Customer Churn |
+| POST | /api/v1/batch_predict | Batch Prediction |
+
+## Analytics
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/v1/evaluation | Model Evaluation |
+| GET | /api/v1/segments | Customer Segmentation |
+
+---
+
+# 📂 Project Structure
+
+```
+customer-retention-platform
+│
+├── frontend/
+├── src/
+│   └── telco_churn/
+│
+├── models/
+├── configs/
+├── scripts/
+├── tests/
+├── reports/
+├── notebooks/
+├── prometheus/
+├── grafana/
+└── Dockerfile
 ```
 
-## Running via Docker Compose
+---
 
-To spin up the entire application stack seamlessly:
+# 🚀 Getting Started
 
-```bash
-docker compose up --build -d
-```
-
-### Accessing the Services
-- **React Frontend**: `http://localhost:3000`
-- **FastAPI Swagger UI**: `http://localhost:8000/docs`
-- **FastAPI ReDoc**: `http://localhost:8000/redoc`
-- **MLflow UI**: `http://localhost:5000`
-- **Grafana Dashboard**: `http://localhost:3000` (Data Source: Prometheus)
-
-## API Usage Examples
-
-### 1. Health Check
-```bash
-curl -X GET "http://localhost:8000/health"
-```
-
-### 2. Predict Customer Churn
-```bash
-curl -X POST "http://localhost:8000/api/v1/predict" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "gender": "Female",
-       "SeniorCitizen": 0,
-       "Partner": "Yes",
-       "Dependents": "No",
-       "tenure": 12,
-       "PhoneService": "No",
-       "MultipleLines": "No phone service",
-       "InternetService": "DSL",
-       "OnlineSecurity": "No",
-       "OnlineBackup": "Yes",
-       "DeviceProtection": "No",
-       "TechSupport": "No",
-       "StreamingTV": "No",
-       "StreamingMovies": "No",
-       "Contract": "Month-to-month",
-       "PaperlessBilling": "Yes",
-       "PaymentMethod": "Electronic check",
-       "MonthlyCharges": 29.85,
-       "TotalCharges": 29.85
-     }'
-```
+## Clone Repository
 
 ```bash
-python scripts/download_data.py
-python scripts/run_validation.py
-python scripts/run_preprocessing.py
+git clone https://github.com/umaerahamed/customer-retention-platform.git
+
+cd customer-retention-platform
 ```
 
-Ingestion depends on a `DataSource` abstraction (`PublicCSVDataSource`, `KaggleDataSource`, reserved `FutureDatabaseDataSource`).
+## Create Virtual Environment
 
-Validation writes to `reports/metrics.csv` and `reports/summary.md` (no JSON validation report).
+```bash
+python -m venv venv
+```
 
-Preprocessing fits exclusively on the training split and persists:
-- `models/feature_pipeline.joblib`
-- `models/feature_names.json`
-- `models/pipeline_metadata.json` (includes engineered-feature business rationales)
-- `data/processed/train.csv` / `test.csv`
+Activate Environment
 
-## Status
+Windows
 
-**Phase 4 (preprocessing + feature engineering) complete.** Further phases require explicit approval before implementation.
+```bash
+venv\Scripts\activate
+```
 
-## License
+Linux / macOS
 
-MIT (portfolio / educational use).
+```bash
+source venv/bin/activate
+```
+
+Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# ▶ Run FastAPI Backend
+
+```bash
+uvicorn src.telco_churn.api.main:app --reload
+```
+
+Backend URL
+
+```
+http://localhost:8000
+```
+
+Swagger UI
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+# ▶ Run Frontend
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend URL
+
+```
+http://localhost:3000
+```
+
+---
+
+# 📊 Dashboard Modules
+
+The platform includes multiple enterprise-style dashboards:
+
+- Executive Dashboard
+- Customer Prediction
+- Customer Segmentation
+- SHAP Explainability
+- Model Evaluation
+- Reports
+- Monitoring
+- Business Insights
+
+---
+
+# 📸 Application Screenshots
+
+> Screenshots will be added soon.
+
+- Executive Dashboard
+- Customer Prediction
+- SHAP Explainability
+- Segmentation
+- Monitoring
+- Reports
+
+---
+
+# 🚧 Future Roadmap
+
+- MLflow Integration
+- DVC Pipeline
+- Docker Deployment
+- Prometheus Monitoring
+- Grafana Dashboards
+- CI/CD Pipeline
+- Kubernetes Deployment
+- Cloud Deployment (AWS/Azure/GCP)
+
+---
+
+# 👨‍💻 Author
+
+**Umaer Ahamed**
+
+GitHub: https://github.com/umaerahamed
+
+LinkedIn: *(Add your LinkedIn profile here)*
+
+---
+
+# ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+It helps others discover the project and motivates further development.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
