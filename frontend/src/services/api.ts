@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api/v1',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -28,15 +28,17 @@ export async function fetchSegmentation() {
 }
 
 export async function fetchMonitoring() {
-  const [healthRes, modelRes, metricsRes] = await Promise.all([
+  const [healthRes, modelRes, metricsRes, driftRes] = await Promise.all([
     api.get('/health'),
     api.get('/model_info'),
-    api.get('/metrics')
+    api.get('/metrics'),
+    api.get('/monitoring/drift').catch(() => ({ data: null }))
   ]);
   
   return {
     health: healthRes.data,
     model: modelRes.data,
-    metrics: metricsRes.data
+    metrics: metricsRes.data,
+    drift: driftRes.data
   };
 }

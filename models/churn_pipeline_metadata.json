@@ -1,0 +1,134 @@
+{
+  "training_time_utc": "2026-08-08T09:43:35Z",
+  "best_model_algorithm": "gradient_boosting",
+  "best_hyperparameters": {
+    "n_estimators": 50,
+    "max_depth": 3,
+    "learning_rate": 0.1
+  },
+  "metrics": {
+    "Algorithm": "gradient_boosting",
+    "ROC-AUC": 0.8478178463432748,
+    "Accuracy": 0.8042212699428368,
+    "Precision": 0.671335263848054,
+    "Recall": 0.5150501672240803,
+    "F1": 0.5824610998426161,
+    "Cross-validation mean": 0.8478178463432748,
+    "Cross-validation std": 0.014872047222988466,
+    "Training time": 133.26590132713318
+  },
+  "preprocessing_metadata": {
+    "created_at_utc": "2026-08-08T09:31:08Z",
+    "random_state": 42,
+    "test_size": 0.2,
+    "stratify_column": "Churn",
+    "fitted_on": "train_split_only",
+    "n_train_rows": 5634,
+    "n_test_rows": 1409,
+    "n_output_features": 57,
+    "engineered_features": [
+      {
+        "name": "tenure_bucket",
+        "kind": "categorical",
+        "rationale": "Customer lifecycle stage is a primary churn driver: early-tenure subscribers churn at higher rates before habit and switching costs form.",
+        "dependencies": [
+          "tenure"
+        ]
+      },
+      {
+        "name": "avg_charge_intensity",
+        "kind": "numeric",
+        "rationale": "Effective spend intensity (total charges normalized by tenure) captures price perception better than monthly charge alone and flags bill-shock risk associated with churn.",
+        "dependencies": [
+          "TotalCharges",
+          "tenure",
+          "MonthlyCharges"
+        ]
+      },
+      {
+        "name": "num_optional_services",
+        "kind": "numeric",
+        "rationale": "Broader product adoption increases switching costs and engagement; low service counts often indicate shallow relationships more likely to churn.",
+        "dependencies": [
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "MultipleLines"
+        ]
+      },
+      {
+        "name": "has_fiber",
+        "kind": "binary",
+        "rationale": "Fiber customers face different competitive pressure and price sensitivity than DSL/no-internet cohorts, altering churn propensity.",
+        "dependencies": [
+          "InternetService"
+        ]
+      },
+      {
+        "name": "is_month_to_month",
+        "kind": "binary",
+        "rationale": "Month-to-month contracts remove contractual lock-in, making churn operationally frictionless relative to one- and two-year terms.",
+        "dependencies": [
+          "Contract"
+        ]
+      },
+      {
+        "name": "has_streaming_bundle",
+        "kind": "binary",
+        "rationale": "Streaming add-ons signal entertainment engagement; absence of bundled content correlates with weaker product stickiness.",
+        "dependencies": [
+          "StreamingTV",
+          "StreamingMovies"
+        ]
+      },
+      {
+        "name": "uses_autopay",
+        "kind": "binary",
+        "rationale": "Automatic payment methods reduce involuntary churn from failed manual payments and indicate higher payment convenience / loyalty.",
+        "dependencies": [
+          "PaymentMethod"
+        ]
+      },
+      {
+        "name": "household_size_signal",
+        "kind": "numeric",
+        "rationale": "Partner and dependent relationships increase household switching costs; multi-person accounts typically retain longer than solo users.",
+        "dependencies": [
+          "Partner",
+          "Dependents"
+        ]
+      },
+      {
+        "name": "support_security_stack",
+        "kind": "numeric",
+        "rationale": "Security and support add-ons indicate proactive protection needs and deeper service integration, which historically reduce churn.",
+        "dependencies": [
+          "OnlineSecurity",
+          "TechSupport",
+          "DeviceProtection"
+        ]
+      }
+    ],
+    "feature_rationales": {
+      "tenure_bucket": "Customer lifecycle stage is a primary churn driver: early-tenure subscribers churn at higher rates before habit and switching costs form.",
+      "avg_charge_intensity": "Effective spend intensity (total charges normalized by tenure) captures price perception better than monthly charge alone and flags bill-shock risk associated with churn.",
+      "num_optional_services": "Broader product adoption increases switching costs and engagement; low service counts often indicate shallow relationships more likely to churn.",
+      "has_fiber": "Fiber customers face different competitive pressure and price sensitivity than DSL/no-internet cohorts, altering churn propensity.",
+      "is_month_to_month": "Month-to-month contracts remove contractual lock-in, making churn operationally frictionless relative to one- and two-year terms.",
+      "has_streaming_bundle": "Streaming add-ons signal entertainment engagement; absence of bundled content correlates with weaker product stickiness.",
+      "uses_autopay": "Automatic payment methods reduce involuntary churn from failed manual payments and indicate higher payment convenience / loyalty.",
+      "household_size_signal": "Partner and dependent relationships increase household switching costs; multi-person accounts typically retain longer than solo users.",
+      "support_security_stack": "Security and support add-ons indicate proactive protection needs and deeper service integration, which historically reduce churn."
+    },
+    "artifacts": {
+      "feature_pipeline": "feature_pipeline.joblib",
+      "feature_names": "feature_names.json",
+      "pipeline_metadata": "pipeline_metadata.json",
+      "train": "train.csv",
+      "test": "test.csv"
+    }
+  }
+}

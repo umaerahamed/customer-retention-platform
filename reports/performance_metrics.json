@@ -1,6 +1,6 @@
 {
-  "average_prediction_latency_ms": 48.8484859932214,
-  "batch_latency_ms": 105.76944006606936,
-  "throughput_rows_per_sec": 13321.42818492621,
+  "average_prediction_latency_ms": 39.527635999256745,
+  "batch_latency_ms": 77.72895999951288,
+  "throughput_rows_per_sec": 18127.091884528367,
   "batch_size": 1409
 }

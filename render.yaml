@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: telco-churn-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn telco_churn.api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: API_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: CORS_ORIGINS
+        # User will overwrite this in the Render dashboard if needed
+        value: '["*"]'
+
+  - type: web
+    name: telco-churn-frontend
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        # User will overwrite this in the Render dashboard
+        value: https://telco-churn-backend.onrender.com/api/v1

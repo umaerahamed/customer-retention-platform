@@ -1,0 +1,266 @@
+{
+  "highest_risk": [
+    {
+      "test_index": 1090,
+      "probability": 0.897438693941869,
+      "top_contributions": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.8451915199509474
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": 0.46722885848921997
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": 0.3413840236287421
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": 0.2682157479962983
+        },
+        {
+          "feature": "TotalCharges",
+          "shap_value": 0.2580530158526554
+        }
+      ]
+    },
+    {
+      "test_index": 1221,
+      "probability": 0.8944746112283248,
+      "top_contributions": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.8077803400121183
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": 0.46590111471764634
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": 0.3413840236287421
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": 0.2679144296783018
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": 0.2611192749886219
+        }
+      ]
+    },
+    {
+      "test_index": 1109,
+      "probability": 0.8759365167165281,
+      "top_contributions": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.8178169300454947
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": 0.4746962784189558
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": 0.3649149297805736
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": 0.2682157479962983
+        },
+        {
+          "feature": "TotalCharges",
+          "shap_value": 0.2647623483491815
+        }
+      ]
+    },
+    {
+      "test_index": 872,
+      "probability": 0.8636285741759474,
+      "top_contributions": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.9045613761360481
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": 0.4591484717369696
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": 0.3711752010565912
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": 0.33003448348999825
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": 0.2854059290483604
+        }
+      ]
+    },
+    {
+      "test_index": 618,
+      "probability": 0.860849509762427,
+      "top_contributions": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.7723490654143553
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": 0.4823925531823431
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": 0.36175388955779086
+        },
+        {
+          "feature": "TotalCharges",
+          "shap_value": 0.3002704901122516
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": 0.27775920600838294
+        }
+      ]
+    }
+  ],
+  "lowest_risk": [
+    {
+      "test_index": 455,
+      "probability": 0.023666408500990367,
+      "top_contributions": [
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": -0.3966586319953066
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.31313807008354944
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": -0.284282861833578
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.21097003218784136
+        },
+        {
+          "feature": "Contract_Two year",
+          "shap_value": -0.2033729406464635
+        }
+      ]
+    },
+    {
+      "test_index": 664,
+      "probability": 0.023928684221658298,
+      "top_contributions": [
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": -0.3771390176300301
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": -0.27912981972743556
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.2676812498866251
+        },
+        {
+          "feature": "Contract_Two year",
+          "shap_value": -0.2033729406464635
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.1969755399624403
+        }
+      ]
+    },
+    {
+      "test_index": 8,
+      "probability": 0.023928684221658298,
+      "top_contributions": [
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": -0.3771390176300301
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": -0.2774613255997421
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.2444067369792247
+        },
+        {
+          "feature": "Contract_Two year",
+          "shap_value": -0.2399603747421753
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.1969755399624403
+        }
+      ]
+    },
+    {
+      "test_index": 162,
+      "probability": 0.023928684221658298,
+      "top_contributions": [
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": -0.3771390176300301
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": -0.27912981972743556
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.2714707081657254
+        },
+        {
+          "feature": "Contract_Two year",
+          "shap_value": -0.2033729406464635
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.1969755399624403
+        }
+      ]
+    },
+    {
+      "test_index": 837,
+      "probability": 0.023928684221658298,
+      "top_contributions": [
+        {
+          "feature": "Contract_Month-to-month",
+          "shap_value": -0.3771390176300301
+        },
+        {
+          "feature": "is_month_to_month",
+          "shap_value": -0.2774613255997421
+        },
+        {
+          "feature": "Contract_Two year",
+          "shap_value": -0.2399603747421753
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.22914048189503464
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.1969755399624403
+        }
+      ]
+    }
+  ]
+}
