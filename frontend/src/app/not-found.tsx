@@ -1,22 +1,24 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { AlertTriangle } from "lucide-react"
+import Link from "next/link";
+import { AlertCircle } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="h-full flex flex-col items-center justify-center space-y-6 text-center animate-in fade-in duration-500">
-      <div className="h-20 w-20 rounded-full bg-destructive/10 flex items-center justify-center">
-        <AlertTriangle className="h-10 w-10 text-destructive" />
-      </div>
-      <div className="space-y-2">
-        <h1 className="text-4xl font-bold tracking-tight">404 - Page Not Found</h1>
-        <p className="text-muted-foreground max-w-md mx-auto">
-          The dashboard module you are looking for does not exist or you do not have permission to access it.
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+      <div className="max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+          <AlertCircle className="h-6 w-6" />
+        </div>
+        <h1 className="text-xl font-semibold text-slate-900">Page not found</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          This single-page application serves all churn prediction features on the home page.
         </p>
+        <Link
+          href="/"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800"
+        >
+          Return to Predictor
+        </Link>
       </div>
-      <Link href="/">
-        <Button>Return to Dashboard</Button>
-      </Link>
     </div>
-  )
+  );
 }

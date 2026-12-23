@@ -1,304 +1,137 @@
-# 🚀 AI-Powered Customer Retention Platform
+# Customer Retention Platform 2.0
 
-Enterprise SaaS platform for predicting customer churn using Machine Learning, FastAPI, and Next.js with real-time explainability, customer segmentation, and business analytics.
+A streamlined, explainable Telco customer churn prediction application built with **FastAPI**, **scikit-learn**, **SHAP**, and a single-page **Next.js** interface.
 
-![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?logo=fastapi)
-![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
-![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+This v2 refactor preserves the verified **GradientBoostingClassifier** pipeline (`0.845` holdout ROC-AUC, `0.631511` probability on the baseline sample) while removing redundant runtime complexity (Prometheus, Grafana, MLflow server, DVC orchestration, drift mocks, K-Means segmentation endpoints, legacy Streamlit, and placeholder dashboard pages).
 
 ---
 
-# 📌 Project Overview
+## Architecture
 
-Customer churn is one of the biggest challenges faced by subscription-based businesses. Losing existing customers directly impacts revenue and long-term growth.
+### Before (v1) vs. After (v2)
 
-This project is a production-style AI-powered customer retention platform that predicts customer churn using Machine Learning while providing explainable predictions, customer segmentation, and actionable business insights through a modern SaaS dashboard.
+| Layer | v1 (Original) | v2 (Streamlined) |
+| :--- | :--- | :--- |
+| **Frontend** | 9-page Next.js dashboard with sidebar, placeholder charts, hardcoded 89% demo gauge, and a 5-field prediction form causing `422` errors | Single-page light-mode Next.js app with 3 presets, all 19 validated fields, empty pre-prediction state, probability cutoff bar, grouped SHAP chart, and real model metrics |
+| **API Endpoints** | 9+ endpoints (`/predict`, `/batch_predict`, `/segments`, `/metrics`, `/monitoring/drift`, `/evaluation`, `/health`, `/model_info`, `/`) | 4 primary endpoints (`/api/v1/health`, `/api/v1/model_info`, `/api/v1/predict`, `/api/v1/evaluation`) |
+| **SHAP Explainability** | Un-grouped raw features (`Contract_Month-to-month` + `is_month_to_month` duplicated) with silent fallback | Additive log-odds grouping per customer concept (`Contract`, `Tenure`, `Internet Service`, `Payment Method`, etc.) with explicit log-odds unit disclosure |
+| **Evaluation Response** | Double-nested `/evaluation` (`data.metrics.metrics`) + ROI/discount claims | Flat `/evaluation` response + explicit holdout-threshold limitation disclosure |
+| **Dependencies** | Single `requirements.txt` mixing inference, Streamlit, MLflow, DVC, Evidently, Jupyter, Kaggle | Split `requirements-inference.txt` (runtime only) and `requirements-offline.txt` (training, plotting, pytest) |
 
-Unlike traditional ML notebooks, this project follows an enterprise architecture with a decoupled FastAPI backend and a modern React-based frontend.
+### Runtime Flow
 
----
-
-# ✨ Features
-
-- 🤖 Real-time Customer Churn Prediction
-- 📊 Interactive SaaS Dashboard
-- 🧠 SHAP Explainability
-- 👥 Customer Segmentation using K-Means
-- 📈 Model Evaluation Dashboard
-- 📉 ROC Curve & Precision-Recall Analysis
-- 📋 Business Insights & Reports
-- ⚡ FastAPI REST APIs
-- 🎨 Next.js + React Frontend
-- 🐳 Docker Support
-- 📡 Monitoring Endpoints
-- 🔄 CI/CD Ready
-
----
-
-# 🏗️ System Architecture
-
-```
-                        +-----------------------+
-                        |   Customer Data       |
-                        +-----------+-----------+
-                                    |
-                                    v
-                        +-----------------------+
-                        |   FastAPI Backend     |
-                        |  REST API Endpoints   |
-                        +-----------+-----------+
-                                    |
-               +--------------------+--------------------+
-               |                    |                    |
-               v                    v                    v
-     +----------------+    +----------------+    +----------------+
-     | Churn Model    |    | SHAP           |    | K-Means        |
-     | Scikit-learn   |    | Explainability |    | Segmentation   |
-     +----------------+    +----------------+    +----------------+
-               \                    |                    /
-                \                   |                   /
-                 +------------------+------------------+
-                                    |
-                                    v
-                        +-----------------------+
-                        |   Next.js Frontend    |
-                        |   React + TypeScript  |
-                        +-----------+-----------+
-                                    |
-        +-------------+-------------+-------------+-------------+
-        |             |             |             |             |
-        v             v             v             v             v
- +-------------+ +-------------+ +-------------+ +-------------+ +-------------+
- | Dashboard   | | Prediction  | | SHAP View   | | Segments    | | Monitoring |
- +-------------+ +-------------+ +-------------+ +-------------+ +-------------+
-```
+```text
+Next.js Single-Page UI (port 3000)
+  └── POST /api/v1/predict (19 raw customer fields)
+        └── FastAPI + PredictionRequest validation (Pydantic v2)
+              └── PredictionService (loaded once at lifespan startup)
+                    ├── models/churn_pipeline.joblib
+                    │     ├── preprocessing (TotalChargesCleaner -> FeatureEngineer -> ColumnDropper -> ColumnTransformer -> 57 features)
+                    │     └── GradientBoostingClassifier -> churn probability
+                    ├── Cutoff check against reports/evaluation_summary.json ("Optimal threshold": 0.3463)
+                    └── shap.TreeExplainer -> grouped additive log-odds feature contributions
 ```
 
 ---
 
-# 🛠 Tech Stack
+## Project Structure
 
-| Category | Technologies |
-|-----------|--------------|
-| Programming Language | Python, TypeScript |
-| Backend | FastAPI |
-| Frontend | Next.js 15, React, Tailwind CSS |
-| Machine Learning | Scikit-learn, SHAP, XGBoost, Random Forest, Logistic Regression |
-| Customer Segmentation | K-Means, PCA |
-| Data Visualization | Recharts |
-| Database | PostgreSQL |
-| API Communication | Axios, TanStack Query |
-| Deployment | Docker |
-| Monitoring | Prometheus, Grafana |
-| Version Control | Git & GitHub |
-
----
-
-# 🧠 Machine Learning Pipeline
-
-The project follows a complete end-to-end Machine Learning workflow:
-
-- Data Ingestion
-- Data Validation
-- Exploratory Data Analysis (EDA)
-- Feature Engineering
-- Data Preprocessing
-- Multi-Model Training
-- Hyperparameter Optimization
-- Model Evaluation
-- SHAP Explainability
-- Customer Segmentation
-- FastAPI Model Serving
-- Interactive SaaS Dashboard
-
----
-
-# 🌐 REST API Endpoints
-
-## General
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | /api/v1/ | API Home |
-| GET | /api/v1/health | Health Check |
-| GET | /api/v1/model_info | Model Information |
-| GET | /api/v1/metrics | Monitoring Metrics |
-
-## Model
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| POST | /api/v1/predict | Predict Customer Churn |
-| POST | /api/v1/batch_predict | Batch Prediction |
-
-## Analytics
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | /api/v1/evaluation | Model Evaluation |
-| GET | /api/v1/segments | Customer Segmentation |
-
----
-
-# 📂 Project Structure
-
-```
-customer-retention-platform
-│
-├── frontend/
-├── src/
-│   └── telco_churn/
-│
+```text
+customer-retention-platform-v2/
+├── archive/                     # Archived v1 modules (Streamlit, Prometheus/Grafana, DVC, MLflow, drift, segmentation, old UI pages)
+├── configs/config.yaml          # Training/evaluation configuration
+├── data/                        # Raw and processed IBM Telco datasets (7,043 rows)
+├── frontend/                    # Single-page Next.js 16 + Tailwind CSS UI
+│   └── src/
+│       ├── app/page.tsx         # Predictor, SHAP explanation, and About the Model
+│       ├── data/samples.ts      # Sample customer presets (all 19 fields)
+│       └── services/api.ts      # Typed Axios API client
 ├── models/
-├── configs/
-├── scripts/
-├── tests/
+│   ├── churn_pipeline.joblib    # Preserved preprocessing + GradientBoostingClassifier pipeline
+│   ├── feature_names.json       # 57 transformed feature names
+│   └── pipeline_metadata.json   # Split sizes & engineered feature metadata
 ├── reports/
-├── notebooks/
-├── prometheus/
-├── grafana/
-└── Dockerfile
+│   └── evaluation_summary.json  # Saved holdout evaluation metrics & optimal threshold (0.3463)
+├── scripts/                     # Offline pipeline CLIs (download, validate, preprocess, train, evaluate)
+├── src/telco_churn/
+│   ├── api/                     # Streamlined FastAPI app, routers, schemas, middleware, services
+│   ├── data/                    # Ingestion & schema validation
+│   ├── preprocessing/           # Required sklearn transformers & feature registry (used by churn_pipeline.joblib)
+│   ├── training/                # Offline model training
+│   └── evaluation/              # Offline evaluation & SHAP reports
+├── tests/                       # Unit and API integration tests
+├── requirements-inference.txt   # Lean runtime dependencies
+├── requirements-offline.txt     # Offline training, plotting, and test dependencies
+├── requirements.txt             # Points to requirements-inference.txt
+├── render.yaml                  # Two-service Render deployment blueprint
+└── verify_api.py                # Live API baseline verification script
 ```
 
 ---
 
-# 🚀 Getting Started
+## Local Setup & Execution
 
-## Clone Repository
+### 1. Python Backend
 
-```bash
-git clone https://github.com/umaerahamed/customer-retention-platform.git
-
-cd customer-retention-platform
-```
-
-## Create Virtual Environment
-
-```bash
+```powershell
+# Create and activate isolated virtual environment (Python 3.12+ / verified on 3.14.0)
 python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+# Install lean runtime dependencies + editable package (or requirements-offline.txt for training/tests)
+pip install -r requirements-offline.txt
+pip install --no-deps -e .
+
+# Start the FastAPI backend
+python -m uvicorn telco_churn.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Activate Environment
+- API docs: `http://127.0.0.1:8000/docs`
+- Smoke verification (in a second terminal): `python verify_api.py`
+- Run test suite (Windows temp-safe command): `pytest tests -v --basetemp=$env:TEMP\pytest_telco`
 
-Windows
+### 2. Next.js Frontend
 
-```bash
-venv\Scripts\activate
-```
-
-Linux / macOS
-
-```bash
-source venv/bin/activate
-```
-
-Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# ▶ Run FastAPI Backend
-
-```bash
-uvicorn src.telco_churn.api.main:app --reload
-```
-
-Backend URL
-
-```
-http://localhost:8000
-```
-
-Swagger UI
-
-```
-http://localhost:8000/docs
-```
-
----
-
-# ▶ Run Frontend
-
-```bash
+```powershell
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
-Frontend URL
-
-```
-http://localhost:3000
-```
+- App URL: `http://localhost:3000`
+- Optional override: set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` (defaults to `http://localhost:8000/api/v1`).
 
 ---
 
-# 📊 Dashboard Modules
+## Model & Evaluation Caveats
 
-The platform includes multiple enterprise-style dashboards:
-
-- Executive Dashboard
-- Customer Prediction
-- Customer Segmentation
-- SHAP Explainability
-- Model Evaluation
-- Reports
-- Monitoring
-- Business Insights
+- **Dataset:** Public IBM Telco Customer Churn benchmark (`7,043` rows: `5,634` train / `1,409` stratified holdout test).
+- **Holdout Threshold Limitation:** The decision cutoff (`0.3463`) was selected by maximizing F1 on the `1,409`-row holdout test set (`reports/evaluation_summary.json`). Therefore, threshold-dependent metrics (`Accuracy: 78.4%`, `Precision: 57.3%`, `Recall: 72.7%`, `F1: 0.641`) are not an independent evaluation on unseen production data.
+- **SHAP Interpretation:** Contributions are reported in additive **log-odds** relative to the model baseline (`-1.472`), not probability percentage points, and do not imply causal relationships.
 
 ---
 
-# 📸 Application Screenshots
+## Render Deployment
 
-> Screenshots will be added soon.
+The root `render.yaml` defines two Render web services. The backend installs inference dependencies and serves FastAPI on Render's assigned port. The frontend builds with `npm ci && npm run build` and starts with `npm run start`.
 
-- Executive Dashboard
-- Customer Prediction
-- SHAP Explainability
-- Segmentation
-- Monitoring
-- Reports
+1. In Render, create a Blueprint from this GitHub repository and select the branch containing V2.
+2. Confirm the backend's public URL after its first deployment. Set the frontend's `NEXT_PUBLIC_API_URL` to that URL followed by `/api/v1` and rebuild the frontend if the URL differs from the example in `render.yaml`.
+3. Confirm the frontend's assigned URL matches the backend's configured `CORS_ORIGINS` value.
+4. Open the frontend, check the API status, and run the baseline sample. The backend health endpoint is `/api/v1/health`.
 
----
+The service names and URLs in the blueprint are defaults. Render may assign different public URLs. No deployment has been performed as part of local verification.
 
-# 🚧 Future Roadmap
+## Baseline verification
 
-- MLflow Integration
-- DVC Pipeline
-- Docker Deployment
-- Prometheus Monitoring
-- Grafana Dashboards
-- CI/CD Pipeline
-- Kubernetes Deployment
-- Cloud Deployment (AWS/Azure/GCP)
+The sample in verify_api.py must return probability 0.6315110717701137, threshold 0.3462836128402705, and class Churn. The verification script uses an absolute probability tolerance of 1e-9. API tests compare direct model and API probabilities and reconstruct probability from the SHAP base value plus total log-odds contributions using the sigmoid function. Displayed top factors are a subset of grouped contributions.
 
----
 
-# 👨‍💻 Author
+## Local verification results
 
-**Umaer Ahamed**
-
-GitHub: https://github.com/umaerahamed
-
-LinkedIn: *(Add your LinkedIn profile here)*
-
----
-
-# ⭐ Support
-
-If you found this project useful, consider giving it a ⭐ on GitHub.
-
-It helps others discover the project and motivates further development.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+- Pytest: 83 passed, 69 warnings.
+- Frontend ESLint and production build passed.
+- Live baseline: 0.6315110717701137, Churn, cutoff 0.3462836128402705.
+- Ten sequential local HTTP predictions, including SHAP, had median latency 260.6 ms and maximum 385.8 ms. Results depend on the machine and concurrent load.
+- The installed offline environment contained 59 Python distributions.
+- Backend lifespan model and explainer initialization took approximately 16.2 seconds in the observed startup log, excluding interpreter launch.

@@ -140,11 +140,19 @@ class EvaluationConfig:
 @dataclass(frozen=True)
 class SegmentationConfig:
     """Settings for Phase 7 segmentation."""
-    
+
     k_min: int
     k_max: int
     random_state: int
     pca_components: int
+
+
+@dataclass(frozen=True)
+class MlflowConfig:
+    """Settings for MLflow tracking."""
+
+    tracking_uri: str
+    experiment_name: str
 
 
 @dataclass(frozen=True)
@@ -161,6 +169,7 @@ class AppConfig:
     training: TrainingConfig
     evaluation: EvaluationConfig
     segmentation: SegmentationConfig
+    mlflow: MlflowConfig
     project_root: Path
 
 
@@ -271,12 +280,12 @@ def _parse_app_config(raw: Mapping[str, Any], *, project_root: Path) -> AppConfi
             fail_on_invalid_target=bool(val_raw["fail_on_invalid_target"]),
         )
         train_raw = raw["training"]
-        
+
         # Convert nested search spaces to properly typed dictionary
         search_spaces: dict[str, dict[str, list[Any]]] = {}
         for model_name, space in train_raw["search_spaces"].items():
             search_spaces[model_name] = {k: list(v) for k, v in space.items()}
-            
+
         training = TrainingConfig(
             cv_folds=int(train_raw["cv_folds"]),
             n_iter=int(train_raw["n_iter"]),
@@ -285,7 +294,7 @@ def _parse_app_config(raw: Mapping[str, Any], *, project_root: Path) -> AppConfi
             enabled_models=tuple(str(m) for m in train_raw["enabled_models"]),
             search_spaces=search_spaces,
         )
-        
+
         eval_raw = raw["evaluation"]
         biz_raw = eval_raw["business_metrics"]
         evaluation = EvaluationConfig(
@@ -297,13 +306,19 @@ def _parse_app_config(raw: Mapping[str, Any], *, project_root: Path) -> AppConfi
             shap_sample_size=int(eval_raw["shap_sample_size"]),
             shap_local_samples=int(eval_raw["shap_local_samples"]),
         )
-        
+
         seg_raw = raw.get("segmentation", {})
         segmentation = SegmentationConfig(
             k_min=int(seg_raw.get("k_min", 2)),
             k_max=int(seg_raw.get("k_max", 8)),
             random_state=int(seg_raw.get("random_state", 42)),
             pca_components=int(seg_raw.get("pca_components", 2)),
+        )
+
+        mlflow_raw = raw.get("mlflow", {})
+        mlflow_config = MlflowConfig(
+            tracking_uri=str(mlflow_raw.get("tracking_uri", "sqlite:///mlruns.db")),
+            experiment_name=str(mlflow_raw.get("experiment_name", "Telco_Churn_Prediction"))
         )
     except KeyError as exc:
         raise ConfigurationError(f"Missing required configuration key: {exc}") from exc
@@ -326,6 +341,7 @@ def _parse_app_config(raw: Mapping[str, Any], *, project_root: Path) -> AppConfi
         training=training,
         evaluation=evaluation,
         segmentation=segmentation,
+        mlflow=mlflow_config,
         project_root=project_root,
     )
 

@@ -4,32 +4,36 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "telco-churn"
-version = "0.1.0"
-description = "Enterprise-quality telco customer churn prediction system"
+version = "2.0.0"
+description = "Streamlined Telco customer churn prediction API with grouped SHAP explainability"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "Telco Churn ML Portfolio" }]
+authors = [{ name = "Umaer Ahamed" }]
 dependencies = [
-    "numpy==2.2.6",
-    "pandas==2.2.3",
-    "scikit-learn==1.6.1",
-    "xgboost==3.0.2",
-    "joblib==1.5.1",
-    "shap==0.47.2",
-    "plotly==6.1.2",
-    "streamlit==1.45.1",
-    "PyYAML==6.0.2",
-    "requests==2.32.4",
-    "kaggle==1.7.4.5",
+    "fastapi==0.135.2",
+    "uvicorn[standard]==0.42.0",
+    "pydantic==2.12.5",
+    "pydantic-settings==2.14.2",
+    "python-dotenv==1.2.2",
+    "numpy==2.4.6",
+    "pandas==2.3.3",
+    "scikit-learn==1.9.0",
+    "joblib==1.5.3",
+    "shap==0.52.0",
+    "PyYAML==6.0.3",
 ]
 
 [project.optional-dependencies]
+offline = [
+    "matplotlib==3.11.1",
+    "plotly==5.24.1",
+    "requests==2.34.2",
+]
 dev = [
-    "pytest==8.3.5",
-    "ruff==0.11.12",
-    "jupyter==1.1.1",
-    "nbconvert==7.16.6",
+    "pytest==9.1.1",
+    "httpx==0.28.1",
+    "requests==2.34.2",
 ]
 
 [tool.setuptools.packages.find]

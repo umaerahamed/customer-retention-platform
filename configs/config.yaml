@@ -97,3 +97,8 @@ segmentation:
   k_max: 8
   random_state: 42
   pca_components: 2
+
+# MLflow Experiment Tracking (Phase 10.1)
+mlflow:
+  tracking_uri: "sqlite:///mlruns.db"
+  experiment_name: "Telco_Churn_Prediction"
