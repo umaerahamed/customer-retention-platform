@@ -1,0 +1,42 @@
+{
+  "title": "ML Monitoring",
+  "uid": "ml-monitoring",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "API Requests by Endpoint",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(api_requests_total[1m])) by (method, endpoint)", "legendFormat": "{{method}} {{endpoint}}"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "API Latency (95th percentile)",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(api_request_duration_seconds_bucket[5m])) by (le, endpoint))", "legendFormat": "{{endpoint}}"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Predictions by Risk Level",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [{"expr": "sum(rate(model_predictions_total[1m])) by (model_version, risk_level)", "legendFormat": "{{risk_level}} ({{model_version}})"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "API Errors",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "sum(rate(api_errors_total[1m])) by (endpoint, error_type)", "legendFormat": "{{error_type}} at {{endpoint}}"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "System CPU Usage",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "targets": [{"expr": "system_cpu_usage_percent", "legendFormat": "CPU %"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "System RAM Usage",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "targets": [{"expr": "system_ram_usage_bytes", "legendFormat": "RAM Bytes"}]
+    }
+  ]
+}

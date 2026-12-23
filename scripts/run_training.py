@@ -67,7 +67,8 @@ def main(argv: list[str] | None = None) -> int:
             models_dir=config.paths.models_dir,
             reports_dir=config.paths.reports_dir,
             feature_pipeline=feature_pipeline,
-            metadata_path=metadata_path
+            metadata_path=metadata_path,
+            mlflow_config=config.mlflow
         )
         best_model_name = trainer.train_all(X_train, y_train)
         

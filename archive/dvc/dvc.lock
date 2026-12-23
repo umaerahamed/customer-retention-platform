@@ -1,0 +1,186 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python scripts/download_data.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 861ab3e5728fd6b712fee15a27c2bc1c
+      size: 2621
+    - path: scripts/download_data.py
+      hash: md5
+      md5: e8d1ec9ea3504ce276dffd94d743f0e0
+      size: 2180
+    outs:
+    - path: data/raw/telco_customer_churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+  preprocess:
+    cmd: python scripts/run_preprocessing.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 861ab3e5728fd6b712fee15a27c2bc1c
+      size: 2621
+    - path: data/raw/telco_customer_churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: scripts/run_preprocessing.py
+      hash: md5
+      md5: 33fdd1b96c079837a2b5c3e46d884404
+      size: 2147
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9775f13e60adefbca840dd30e19c5703
+      size: 502966
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2e4cfdcc2ae742975fbe296acc879cc0
+      size: 2006743
+    - path: models/feature_names.json
+      hash: md5
+      md5: 34b90f05b18ca35d88839ff84361a856
+      size: 1519
+    - path: models/feature_pipeline.joblib
+      hash: md5
+      md5: 0e1ff66f350125d5e4ea6022dca6aad1
+      size: 10559
+    - path: models/pipeline_metadata.json
+      hash: md5
+      md5: 15fa88634cfdb4db256015b7a3d873f3
+      size: 4971
+  train:
+    cmd: python scripts/run_training.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 861ab3e5728fd6b712fee15a27c2bc1c
+      size: 2621
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2e4cfdcc2ae742975fbe296acc879cc0
+      size: 2006743
+    - path: models/feature_pipeline.joblib
+      hash: md5
+      md5: 0e1ff66f350125d5e4ea6022dca6aad1
+      size: 10559
+    - path: scripts/run_training.py
+      hash: md5
+      md5: a9a489636f3e6dac4595df8d51c7147f
+      size: 2845
+    outs:
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: c436ff2a5b88460e6256e900aeedf658
+      size: 90973
+    - path: models/mlflow_run_id.txt
+      hash: md5
+      md5: 72756c86fa270f0890bce206ebce74d6
+      size: 32
+  evaluate:
+    cmd: python scripts/run_evaluation.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 861ab3e5728fd6b712fee15a27c2bc1c
+      size: 2621
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9775f13e60adefbca840dd30e19c5703
+      size: 502966
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: c436ff2a5b88460e6256e900aeedf658
+      size: 90973
+    - path: scripts/run_evaluation.py
+      hash: md5
+      md5: 29340e9098a8cba50cecac6ca3e34c4c
+      size: 1784
+    outs:
+    - path: reports/confusion_matrix.json
+      hash: md5
+      md5: d5f056708cc97df6d597cf134abf5979
+      size: 59
+    - path: reports/evaluation_summary.json
+      hash: md5
+      md5: 762ce0fc465b675f25d9b88c01b3147a
+      size: 600
+    - path: reports/model_report.md
+      hash: md5
+      md5: 7094886b9fe32d9e6fdb2d0244281db0
+      size: 961
+    - path: reports/performance_metrics.json
+      hash: md5
+      md5: 6b16bdd2493281f9765c969f2c7db236
+      size: 174
+    - path: reports/shap_local_explanations.json
+      hash: md5
+      md5: a7996e3381c79019001a2af79e91957f
+      size: 6727
+    - path: reports/shap_summary.png
+      hash: md5
+      md5: 7344f1e3e130e0916e3b783d7d7bbd70
+      size: 400917
+  segment:
+    cmd: python scripts/run_segmentation.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 861ab3e5728fd6b712fee15a27c2bc1c
+      size: 2621
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2e4cfdcc2ae742975fbe296acc879cc0
+      size: 2006743
+    - path: scripts/run_segmentation.py
+      hash: md5
+      md5: dbaa799e78da25252b7643a1f4092947
+      size: 1692
+    outs:
+    - path: models/customer_segmentation.joblib
+      hash: md5
+      md5: c3641b84a319e6ce380cf65d70f28cb1
+      size: 31811
+    - path: reports/pca_projection.csv
+      hash: md5
+      md5: b13890453b4abfff0087dfd771e41349
+      size: 292951
+    - path: reports/segment_statistics.json
+      hash: md5
+      md5: 11340533f009776d6a72988c2fcd19c9
+      size: 721
+    - path: reports/segment_summary.md
+      hash: md5
+      md5: d8197fd99e949a940e31041d043d2c8b
+      size: 1644
+  drift_detection:
+    cmd: python scripts/run_drift_detection.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9775f13e60adefbca840dd30e19c5703
+      size: 502966
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2e4cfdcc2ae742975fbe296acc879cc0
+      size: 2006743
+    - path: scripts/run_drift_detection.py
+      hash: md5
+      md5: 84bba45c177ee0ecb673580af942858f
+      size: 4529
+    outs:
+    - path: reports/drift/drift_report.html
+      hash: md5
+      md5: 3c586d230c9aa477f7e3156d61273033
+      size: 93
+    - path: reports/drift/drift_summary.json
+      hash: md5
+      md5: aaae718752f9793a02589cfbec66fdef
+      size: 109
+    - path: reports/drift/feature_drift.csv
+      hash: md5
+      md5: db31480b76a0dc6fd9b419df5d1dcb19
+      size: 53

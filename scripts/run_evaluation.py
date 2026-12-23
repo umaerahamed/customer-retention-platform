@@ -39,7 +39,8 @@ def main(argv: list[str] | None = None) -> int:
             reports_dir=config.paths.reports_dir,
             raw_data_path=config.paths.raw_data_path,
             test_size=config.split.test_size,
-            random_state=config.split.random_state
+            random_state=config.split.random_state,
+            mlflow_config=config.mlflow
         )
         evaluator.evaluate()
         

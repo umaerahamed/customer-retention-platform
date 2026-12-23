@@ -1,0 +1,70 @@
+stages:
+  ingest:
+    cmd: python scripts/download_data.py
+    deps:
+      - scripts/download_data.py
+      - configs/config.yaml
+    outs:
+      - data/raw/telco_customer_churn.csv
+
+  preprocess:
+    cmd: python scripts/run_preprocessing.py
+    deps:
+      - scripts/run_preprocessing.py
+      - data/raw/telco_customer_churn.csv
+      - configs/config.yaml
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/feature_pipeline.joblib
+      - models/pipeline_metadata.json
+      - models/feature_names.json
+
+  train:
+    cmd: python scripts/run_training.py
+    deps:
+      - scripts/run_training.py
+      - data/processed/train.csv
+      - models/feature_pipeline.joblib
+      - configs/config.yaml
+    outs:
+      - models/churn_pipeline.joblib
+      - models/mlflow_run_id.txt
+
+  evaluate:
+    cmd: python scripts/run_evaluation.py
+    deps:
+      - scripts/run_evaluation.py
+      - data/processed/test.csv
+      - models/churn_pipeline.joblib
+      - configs/config.yaml
+    outs:
+      - reports/evaluation_summary.json
+      - reports/confusion_matrix.json
+      - reports/model_report.md
+      - reports/performance_metrics.json
+      - reports/shap_summary.png
+      - reports/shap_local_explanations.json
+
+  segment:
+    cmd: python scripts/run_segmentation.py
+    deps:
+      - scripts/run_segmentation.py
+      - data/processed/train.csv
+      - configs/config.yaml
+    outs:
+      - models/customer_segmentation.joblib
+      - reports/segment_summary.md
+      - reports/segment_statistics.json
+      - reports/pca_projection.csv
+
+  drift_detection:
+    cmd: python scripts/run_drift_detection.py
+    deps:
+      - scripts/run_drift_detection.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    outs:
+      - reports/drift/drift_report.html
+      - reports/drift/drift_summary.json
+      - reports/drift/feature_drift.csv

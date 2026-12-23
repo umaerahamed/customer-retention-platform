@@ -1,42 +1,60 @@
-from typing import Any
+from typing import Literal
 from pydantic import BaseModel
+
+
+class FeatureContribution(BaseModel):
+    feature: str
+    value: str
+    impact: float
+    direction: Literal["increases_risk", "decreases_risk"]
+    constituent_count: int = 1
+
 
 class PredictionResult(BaseModel):
     probability: float
-    predicted_class: str
-    confidence_score: float
-    customer_segment: str
-    top_factors: list[dict[str, Any]]
-    recommendation: str
+    threshold: float
+    predicted_class: Literal["Churn", "Retained"]
+    shap_unit: Literal["log_odds"] = "log_odds"
+    base_value: float
+    total_shap_contribution: float
+    top_factors: list[FeatureContribution]
+    suggested_next_step: str
     model_version: str
     prediction_timestamp: str
+
 
 class PredictionResponse(BaseModel):
     status: str = "success"
     request_id: str
     prediction: PredictionResult
 
-class BatchPredictionResponse(BaseModel):
-    status: str = "success"
-    request_id: str
-    predictions: list[PredictionResult]
 
 class HealthResponse(BaseModel):
     status: str
     version: str
+    model_loaded: bool
+    explainer_loaded: bool
 
-class MetricsResponse(BaseModel):
-    startup_time_ms: float
-    average_prediction_latency_ms: float
-    throughput_rows_per_sec: float
 
 class ModelInfoResponse(BaseModel):
     model_version: str
+    model_type: str
     optimal_threshold: float
-    
-class SegmentationResponse(BaseModel):
-    segments: list[dict[str, Any]]
+    raw_features: int
+    transformed_features: int
+
 
 class EvaluationResponse(BaseModel):
-    metrics: dict[str, Any]
-    global_shap: list[dict[str, Any]] = []
+    roc_auc: float
+    accuracy: float
+    precision: float
+    recall: float
+    f1: float
+    optimal_threshold: float
+    brier_score: float
+    model_version: str
+    evaluated_at: str
+    total_dataset_rows: int
+    train_rows: int
+    test_rows: int
+    methodology_note: str

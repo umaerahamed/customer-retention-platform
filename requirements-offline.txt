@@ -1,0 +1,8 @@
+# Offline training, evaluation, plotting, and testing dependencies
+-r requirements-inference.txt
+
+pytest==9.1.1
+httpx==0.28.1
+requests==2.34.2
+matplotlib==3.11.1
+plotly==5.24.1

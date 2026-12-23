@@ -1,0 +1,6 @@
+.pytest_cache/
+pytest_tmp/
+.venv/
+venv/
+node_modules/
+.next/

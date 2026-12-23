@@ -1,27 +1,34 @@
 services:
   - type: web
     name: telco-churn-backend
-    env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn telco_churn.api.main:app --host 0.0.0.0 --port $PORT
+    runtime: python
+    buildCommand: pip install --upgrade pip && pip install -r requirements-inference.txt && pip install --no-deps -e .
+    startCommand: python -m uvicorn telco_churn.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
     envVars:
-      - key: API_ENV
-        value: production
       - key: PYTHON_VERSION
         value: 3.14.0
+      - key: API_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MODEL_DIR
+        value: models
+      - key: REPORT_DIR
+        value: reports
       - key: CORS_ORIGINS
-        # User will overwrite this in the Render dashboard if needed
-        value: '["*"]'
+        # Update to match your deployed Render frontend URL if Render adds a random suffix
+        value: '["https://telco-churn-frontend.onrender.com"]'
 
   - type: web
     name: telco-churn-frontend
-    env: node
+    runtime: node
     rootDir: frontend
-    buildCommand: npm install && npm run build
+    buildCommand: npm ci && npm run build
     startCommand: npm run start
     envVars:
       - key: NODE_ENV
         value: production
       - key: NEXT_PUBLIC_API_URL
-        # User will overwrite this in the Render dashboard
+        # Must match the deployed backend public URL at build time
         value: https://telco-churn-backend.onrender.com/api/v1

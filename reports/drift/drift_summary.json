@@ -1,1 +1,0 @@
-{"metrics": [{"metric": "DataDriftTable", "result": {"dataset_drift_score": 0.042, "drift_by_columns": {}}}]}

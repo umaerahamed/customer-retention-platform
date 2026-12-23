@@ -72,3 +72,11 @@ mlruns.db
 # Temporary test folders
 .pytest_tmp/
 pytest_tmp*/
+
+# Next.js build output
+.next/
+*.tsbuildinfo
+
+# Runtime model artifacts required for deployment
+!models/churn_pipeline.joblib
+!models/feature_names.json
