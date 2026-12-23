@@ -111,14 +111,16 @@ npm run dev
 
 ---
 
-## Render Deployment (`render.yaml`)
+## Render Deployment
 
-`render.yaml` defines two Render web services:
-1. **`telco-churn-backend`** (`runtime: python`, `PYTHON_VERSION=3.14.0`): installs `requirements-inference.txt` and `pip install --no-deps -e .`, runs `python -m uvicorn telco_churn.api.main:app --host 0.0.0.0 --port $PORT`, and monitors `/api/v1/health`.
-2. **`telco-churn-frontend`** (`runtime: node`, `rootDir: frontend`): builds with `npm ci && npm run build` and runs `npm run start`.
+The root `render.yaml` defines two Render web services. The backend installs inference dependencies and serves FastAPI on Render's assigned port. The frontend builds with `npm ci && npm run build` and starts with `npm run start`.
 
-Before deploying on Render, push this directory to a Git repository, verify `NEXT_PUBLIC_API_URL` matches the deployed backend URL (prior to the frontend build), and set `CORS_ORIGINS` to your deployed frontend URL.
+1. In Render, create a Blueprint from this GitHub repository and select the branch containing V2.
+2. Confirm the backend's public URL after its first deployment. Set the frontend's `NEXT_PUBLIC_API_URL` to that URL followed by `/api/v1` and rebuild the frontend if the URL differs from the example in `render.yaml`.
+3. Confirm the frontend's assigned URL matches the backend's configured `CORS_ORIGINS` value.
+4. Open the frontend, check the API status, and run the baseline sample. The backend health endpoint is `/api/v1/health`.
 
+The service names and URLs in the blueprint are defaults. Render may assign different public URLs. No deployment has been performed as part of local verification.
 
 ## Baseline verification
 
